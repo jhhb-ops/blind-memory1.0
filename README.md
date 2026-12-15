@@ -459,6 +459,7 @@
 
   <div class="challenge-banner" id="challengeBanner"></div>
 
+  <!-- WSTĘP PRZED ROZGRYWKĄ -->
   <section class="intro-card" id="introScreen">
     <h1 id="introTitle">Blind Memory</h1>
     <p class="intro-lead" id="introLead">
@@ -486,6 +487,7 @@
     </div>
   </section>
 
+  <!-- EKRAN GRY -->
   <section class="play-area" id="playScreen">
     <header>
       <div class="stat">
@@ -671,6 +673,9 @@
   const urlParams = new URLSearchParams(window.location.search);
   const challengeTarget = Number(urlParams.get('challenge') || 0);
 
+  // Poziom 1: najłatwiejszy.
+  // Co 5. poziom (5, 10, 15...): łatwy.
+  // Pozostałe poziomy (2, 3, 4, 6, 7, 8, 9...): na przemian średni i trudny.
   function getLevelConfig(lvl) {
     if (lvl === 1) {
       return {
@@ -684,7 +689,7 @@
     }
 
     if (lvl % 5 === 0) {
-      const cycleIndex = Math.floor(lvl / 5);
+      const cycleIndex = Math.floor(lvl / 5); // 1 dla poz. 5, 2 dla poz. 10...
       const gSize = cycleIndex >= 4 ? 4 : 3;
       const count = Math.min(gSize * gSize - 2, 1 + cycleIndex);
       return {
@@ -697,6 +702,7 @@
       };
     }
 
+    // Poziomy 2, 3, 4, 6, 7, 8, 9...: parzyste = średni, nieparzyste = trudny
     const isMedium = lvl % 2 === 0;
     const progression = Math.floor(lvl / 2);
 
