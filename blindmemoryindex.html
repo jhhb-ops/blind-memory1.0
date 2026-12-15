@@ -169,6 +169,47 @@
     justify-content: center;
   }
 
+  .nickname-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .nickname-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--neon-cyan);
+    padding-left: 4px;
+  }
+
+  .nickname-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 245, 212, 0.35);
+    background: rgba(11, 14, 23, 0.85);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    outline: none;
+    user-select: text;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .nickname-input::placeholder {
+    color: rgba(240, 244, 255, 0.4);
+    font-weight: 500;
+  }
+
+  .nickname-input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.16);
+  }
+
   .actions-row {
     display: flex;
     flex-direction: column;
@@ -187,6 +228,17 @@
 
   .play-area.active {
     display: flex;
+  }
+
+  .player-pill {
+    align-self: flex-start;
+    background: rgba(0, 245, 212, 0.12);
+    border: 1px solid rgba(0, 245, 212, 0.35);
+    color: var(--neon-cyan);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 700;
   }
 
   header {
@@ -309,7 +361,7 @@
     display: grid;
     gap: 10px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
-    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 1.45s cubic-bezier(0.25, 0.85, 0.35, 1);
     transform-style: preserve-3d;
   }
 
@@ -459,11 +511,10 @@
 
   <div class="challenge-banner" id="challengeBanner"></div>
 
-  <!-- WSTĘP PRZED ROZGRYWKĄ -->
   <section class="intro-card" id="introScreen">
     <h1 id="introTitle">Blind Memory</h1>
     <p class="intro-lead" id="introLead">
-      Start with the easiest round, then alternate medium and hard spins — with an easy breather every 5th level!
+      Start with the easiest round, then alternate medium and hard 90° spins — with an easy breather every 5th level!
     </p>
 
     <ul class="rules-list">
@@ -481,14 +532,27 @@
       </li>
     </ul>
 
+    <div class="nickname-box">
+      <label class="nickname-label" for="nicknameInput" id="nicknameLabel">Your nickname</label>
+      <input
+        type="text"
+        id="nicknameInput"
+        class="nickname-input"
+        maxlength="20"
+        autocomplete="off"
+        placeholder="Enter your nickname..."
+      />
+    </div>
+
     <div class="actions-row">
       <button class="btn" id="startFromIntroBtn">START GAME</button>
       <button class="btn btn-secondary" id="inviteIntroBtn">INVITE FRIENDS TO COMPETE</button>
     </div>
   </section>
 
-  <!-- EKRAN GRY -->
   <section class="play-area" id="playScreen">
+    <div class="player-pill" id="playerBadge">Player: Guest</div>
+
     <header>
       <div class="stat">
         <span class="stat-label" id="labelLevel">Level</span>
@@ -536,10 +600,14 @@
       pageTitle: 'Blind Memory — Brain Teaser',
       brandTitle: 'BLIND MEMORY',
       introTitle: 'Blind Memory',
-      introLead: 'Start with the easiest round, then alternate medium and hard spins — with an easy breather every 5th level!',
+      introLead: 'Start with the easiest round, then alternate medium and hard 90° spins — with an easy breather every 5th level!',
       rule1: '<strong>Memorize the glow:</strong> Watch which tiles light up before the timer runs out.',
       rule2: '<strong>Medium ↔ Hard rhythm:</strong> After level 1, medium and hard rounds alternate, and every 5th level brings an easy reset.',
       rule3: '<strong>Tap &amp; compete:</strong> Hit the right tiles to earn points and challenge your friends.',
+      nicknameLabel: 'Your nickname',
+      nicknamePlaceholder: 'Enter your nickname...',
+      guestName: 'Guest',
+      playerBadge: (nick) => `Player: ${nick}`,
       startBtn: 'START GAME',
       inviteBtn: 'INVITE FRIENDS TO COMPETE',
       challengeFriendBtn: 'CHALLENGE A FRIEND',
@@ -559,20 +627,26 @@
       rotateText: (angle) => `Rotation ${angle > 0 ? '+' : ''}${angle}°!`,
       afterRotateText: 'Where were the tiles? Tap!',
       levelUpText: (pts) => `✨ Nice! +${pts} pts`,
-      gameOverText: (lvl) => `💥 Game over! Reached level ${lvl}`,
-      challengeBanner: (target) => `🏆 Friend challenge: beat <strong>${target}</strong> pts!`,
+      gameOverText: (nick, lvl) => `💥 ${nick}, game over! Reached level ${lvl}`,
+      challengeBanner: (target, from) => from
+        ? `🏆 <strong>${from}</strong> scored <strong>${target}</strong> pts — can you beat it?`
+        : `🏆 Friend challenge: beat <strong>${target}</strong> pts!`,
       shareTitle: 'Blind Memory Challenge',
-      shareMessage: (score, url) => `I scored ${score} pts in Blind Memory! Can you beat me? ${url}`,
-      copiedToast: 'Challenge link copied! Send it to a friend.'
+      shareMessage: (nick, pts, url) => `${nick} scored ${pts} pts in Blind Memory! Can you beat ${nick}'s score? ${url}`,
+      copiedToast: (nick, pts) => `Copied! ${nick} (${pts} pts) — send it to a friend.`
     },
     pl: {
       pageTitle: 'Ślepa Pamięć — Brain Teaser',
       brandTitle: 'ŚLEPA PAMIĘĆ',
       introTitle: 'Ślepa Pamięć',
-      introLead: 'Zaczynasz od najłatwiejszego poziomu, potem średni i trudny na przemian — a co 5. poziom wpada łatwy oddech!',
+      introLead: 'Zaczynasz od najłatwiejszego poziomu, potem średni i trudny na przemian (obrót tylko o 90°) — a co 5. poziom wpada łatwy oddech!',
       rule1: '<strong>Zapamiętaj rozbłysk:</strong> Zobacz, które pola świecą, zanim pasek czasu dobiegnie końca.',
       rule2: '<strong>Rytm średni ↔ trudny:</strong> Od poziomu 2 poziomy idą na przemian: średni i trudny, a co 5. poziom jest łatwy.',
       rule3: '<strong>Klikaj i rywalizuj:</strong> Zdobywaj punkty i wyślij znajomym link z wyzwaniem.',
+      nicknameLabel: 'Twój nickname',
+      nicknamePlaceholder: 'Wpisz swój nickname...',
+      guestName: 'Gracz',
+      playerBadge: (nick) => `Gracz: ${nick}`,
       startBtn: 'ZACZNIJ GRĘ',
       inviteBtn: 'ZAPROŚ ZNAJOMYCH DO RYWALIZACJI',
       challengeFriendBtn: 'RZUĆ WYZWANIE ZNAJOMEMU',
@@ -592,20 +666,26 @@
       rotateText: (angle) => `Obrót o ${angle > 0 ? '+' : ''}${angle}°!`,
       afterRotateText: 'Gdzie były pola? Kliknij!',
       levelUpText: (pts) => `✨ Świetnie! +${pts} pkt`,
-      gameOverText: (lvl) => `💥 Koniec! Osiągnięto poziom ${lvl}`,
-      challengeBanner: (target) => `🏆 Wyzwanie od znajomego: pobij <strong>${target}</strong> pkt!`,
+      gameOverText: (nick, lvl) => `💥 ${nick}, koniec! Osiągnięto poziom ${lvl}`,
+      challengeBanner: (target, from) => from
+        ? `🏆 <strong>${from}</strong> zdobył(a) <strong>${target}</strong> pkt — pobijesz ten wynik?`
+        : `🏆 Wyzwanie od znajomego: pobij <strong>${target}</strong> pkt!`,
       shareTitle: 'Wyzwanie w Ślepej Pamięci',
-      shareMessage: (score, url) => `Mam ${score} pkt w grze Ślepa Pamięć! Pobijesz ten wynik? ${url}`,
-      copiedToast: 'Skopiowano link z wyzwaniem! Wyślij go znajomemu.'
+      shareMessage: (nick, pts, url) => `${nick} zdobył(a) ${pts} pkt w grze Ślepa Pamięć! Pobijesz wynik ${nick}? ${url}`,
+      copiedToast: (nick, pts) => `Skopiowano! ${nick}: ${pts} pkt — wyślij znajomemu.`
     },
     uk: {
       pageTitle: 'Сліпа Пам’ять — Brain Teaser',
       brandTitle: 'СЛІПА ПАМ’ЯТЬ',
       introTitle: 'Сліпа Пам’ять',
-      introLead: 'Починаєш з найлегшого рівня, далі середній і складний по черзі — а кожен 5-й рівень легкий для перепочинку!',
+      introLead: 'Починаєш з найлегшого рівня, далі середній і складний по черзі (поворот лише на 90°) — а кожен 5-й рівень легкий для перепочинку!',
       rule1: '<strong>Запам’ятай спалах:</strong> Запам’ятай, які клітинки світяться, доки не сплив час.',
       rule2: '<strong>Ритм середній ↔ складний:</strong> Після 1-го рівня чергуються середній і складний, а кожен 5-й рівень легкий.',
       rule3: '<strong>Тисни та змагайся:</strong> Збирай бали й надсилай друзям посилання з викликом.',
+      nicknameLabel: 'Твій нікнейм',
+      nicknamePlaceholder: 'Введи свій нікнейм...',
+      guestName: 'Гравець',
+      playerBadge: (nick) => `Гравець: ${nick}`,
       startBtn: 'ПОЧАТИ ГРУ',
       inviteBtn: 'ЗАПРОСИТИ ДРУЗІВ ДО ЗМАГАНЬ',
       challengeFriendBtn: 'КИНУТИ ВИКЛИК ДРУГУ',
@@ -625,11 +705,13 @@
       rotateText: (angle) => `Поворот на ${angle > 0 ? '+' : ''}${angle}°!`,
       afterRotateText: 'Де були клітинки? Натисни!',
       levelUpText: (pts) => `✨ Чудово! +${pts} балів`,
-      gameOverText: (lvl) => `💥 Кінець! Рівень ${lvl}`,
-      challengeBanner: (target) => `🏆 Виклик від друга: побий <strong>${target}</strong> балів!`,
+      gameOverText: (nick, lvl) => `💥 ${nick}, кінець! Рівень ${lvl}`,
+      challengeBanner: (target, from) => from
+        ? `🏆 <strong>${from}</strong> набрав(ла) <strong>${target}</strong> балів — зможеш побити?`
+        : `🏆 Виклик від друга: побий <strong>${target}</strong> балів!`,
       shareTitle: 'Виклик у грі Сліпа Пам’ять',
-      shareMessage: (score, url) => `Мій результат у Сліпій Пам’яті — ${score} балів! Зможеш побити? ${url}`,
-      copiedToast: 'Посилання з викликом скопійовано! Надішли його другу.'
+      shareMessage: (nick, pts, url) => `${nick} набрав(ла) ${pts} балів у Сліпій Пам’яті! Зможеш побити результат ${nick}? ${url}`,
+      copiedToast: (nick, pts) => `Скопійовано! ${nick}: ${pts} балів — надішли другу.`
     }
   };
 
@@ -637,6 +719,8 @@
 
   const introScreen = document.getElementById('introScreen');
   const playScreen = document.getElementById('playScreen');
+  const nicknameInput = document.getElementById('nicknameInput');
+  const playerBadge = document.getElementById('playerBadge');
   const startFromIntroBtn = document.getElementById('startFromIntroBtn');
   const inviteIntroBtn = document.getElementById('inviteIntroBtn');
   const inviteGameBtn = document.getElementById('inviteGameBtn');
@@ -660,6 +744,9 @@
   let bestScore = Number(localStorage.getItem('blindMemoryBest') || 0);
   bestVal.textContent = bestScore;
 
+  const savedNick = localStorage.getItem('blindMemoryNick') || '';
+  nicknameInput.value = savedNick;
+
   let gridSize = 3;
   let pattern = new Set();
   let found = new Set();
@@ -672,10 +759,34 @@
 
   const urlParams = new URLSearchParams(window.location.search);
   const challengeTarget = Number(urlParams.get('challenge') || 0);
+  const challengerName = (urlParams.get('from') || '').trim().slice(0, 20);
 
-  // Poziom 1: najłatwiejszy.
-  // Co 5. poziom (5, 10, 15...): łatwy.
-  // Pozostałe poziomy (2, 3, 4, 6, 7, 8, 9...): na przemian średni i trudny.
+  function getPlayerNickname() {
+    const raw = nicknameInput.value.trim();
+    return raw || translations[currentLang].guestName;
+  }
+
+  function getSharedPoints() {
+    if (score > 0) return score;
+    if (bestScore > 0) return bestScore;
+    return 300;
+  }
+
+  nicknameInput.addEventListener('input', () => {
+    localStorage.setItem('blindMemoryNick', nicknameInput.value.trim());
+    playerBadge.textContent = translations[currentLang].playerBadge(getPlayerNickname());
+  });
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[ch]));
+  }
+
   function getLevelConfig(lvl) {
     if (lvl === 1) {
       return {
@@ -689,7 +800,7 @@
     }
 
     if (lvl % 5 === 0) {
-      const cycleIndex = Math.floor(lvl / 5); // 1 dla poz. 5, 2 dla poz. 10...
+      const cycleIndex = Math.floor(lvl / 5);
       const gSize = cycleIndex >= 4 ? 4 : 3;
       const count = Math.min(gSize * gSize - 2, 1 + cycleIndex);
       return {
@@ -702,7 +813,6 @@
       };
     }
 
-    // Poziomy 2, 3, 4, 6, 7, 8, 9...: parzyste = średni, nieparzyste = trudny
     const isMedium = lvl % 2 === 0;
     const progression = Math.floor(lvl / 2);
 
@@ -720,12 +830,11 @@
     } else {
       const gSize = lvl >= 7 ? 4 : 3;
       const count = Math.min(gSize * gSize - 2, Math.max(3, progression + 2));
-      const angles = lvl >= 6 ? [90, -90, 180] : [90, -90];
       return {
         difficulty: 'hard',
         gridSize: gSize,
         tilesCount: count,
-        angles,
+        angles: [90, -90],
         showDuration: Math.max(1350, 1950 - progression * 70),
         pointsMultiplier: 150
       };
@@ -771,6 +880,9 @@
     document.getElementById('rule1').innerHTML = t.rule1;
     document.getElementById('rule2').innerHTML = t.rule2;
     document.getElementById('rule3').innerHTML = t.rule3;
+    document.getElementById('nicknameLabel').textContent = t.nicknameLabel;
+    nicknameInput.placeholder = t.nicknamePlaceholder;
+    playerBadge.textContent = t.playerBadge(getPlayerNickname());
     startFromIntroBtn.textContent = t.startBtn;
     inviteIntroBtn.textContent = t.inviteBtn;
     inviteGameBtn.textContent = t.challengeFriendBtn;
@@ -787,7 +899,8 @@
     }
 
     if (challengeTarget > 0) {
-      challengeBanner.innerHTML = t.challengeBanner(challengeTarget);
+      const safeFrom = challengerName ? escapeHtml(challengerName) : '';
+      challengeBanner.innerHTML = t.challengeBanner(challengeTarget, safeFrom);
       challengeBanner.classList.add('visible');
     }
   }
@@ -798,12 +911,14 @@
 
   async function inviteFriend() {
     const t = translations[currentLang];
-    const scoreToBeat = Math.max(score, bestScore, 300);
+    const nick = getPlayerNickname();
+    const ptsToShare = getSharedPoints();
     const shareUrl = new URL(window.location.href);
-    shareUrl.searchParams.set('challenge', scoreToBeat);
+    shareUrl.searchParams.set('challenge', ptsToShare);
     shareUrl.searchParams.set('lang', currentLang === 'uk' ? 'ua' : currentLang);
+    shareUrl.searchParams.set('from', nick);
     const finalUrl = shareUrl.toString();
-    const message = t.shareMessage(scoreToBeat, finalUrl);
+    const message = t.shareMessage(nick, ptsToShare, finalUrl);
 
     if (navigator.share) {
       try {
@@ -828,7 +943,7 @@
       document.execCommand('copy');
       document.body.removeChild(temp);
     }
-    showToast(t.copiedToast);
+    showToast(t.copiedToast(nick, ptsToShare));
   }
 
   inviteIntroBtn.addEventListener('click', inviteFriend);
@@ -971,12 +1086,12 @@
         statusEl.textContent = t.recallText;
       }
 
-      boardEl.style.transform = `rotateZ(${currentRotation}deg) scale(0.95)`;
+      boardEl.style.transform = `rotateZ(${currentRotation}deg) scale(0.96)`;
       spinTimer = setTimeout(() => {
         boardEl.style.transform = `rotateZ(${currentRotation}deg) scale(1)`;
         canClick = true;
         if (deltaAngle !== 0) statusEl.textContent = t.afterRotateText;
-      }, 750);
+      }, 1300);
     }, cfg.showDuration);
   }
 
@@ -1023,12 +1138,14 @@
         if (!found.has(pIdx)) tiles[pIdx].classList.add('missed');
       });
 
-      statusEl.textContent = t.gameOverText(level);
+      statusEl.textContent = t.gameOverText(getPlayerNickname(), level);
       gameControls.style.display = 'flex';
     }
   }
 
   function startNewGame() {
+    localStorage.setItem('blindMemoryNick', nicknameInput.value.trim());
+    playerBadge.textContent = translations[currentLang].playerBadge(getPlayerNickname());
     level = 1;
     score = 0;
     currentRotation = 0;
@@ -1042,6 +1159,9 @@
 
   startFromIntroBtn.addEventListener('click', startNewGame);
   restartBtn.addEventListener('click', startNewGame);
+  nicknameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') startNewGame();
+  });
 
   backToRulesBtn.addEventListener('click', () => {
     clearTimers();
