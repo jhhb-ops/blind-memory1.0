@@ -168,6 +168,86 @@
     justify-content: center;
   }
 
+  /* Ranking osób, które grały */
+  .leaderboard-card {
+    width: 100%;
+    background: rgba(14, 19, 34, 0.88);
+    border: 1px solid rgba(255, 190, 11, 0.28);
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .leaderboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .leaderboard-title {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--neon-amber);
+  }
+
+  .leaderboard-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 11px;
+    background: rgba(30, 38, 61, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 13px;
+  }
+
+  .leaderboard-item.is-current-user {
+    border-color: rgba(0, 245, 212, 0.55);
+    background: rgba(0, 245, 212, 0.11);
+  }
+
+  .lb-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .lb-rank {
+    font-weight: 800;
+    color: var(--neon-amber);
+    min-width: 24px;
+  }
+
+  .lb-name {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lb-score {
+    font-weight: 800;
+    color: var(--neon-cyan);
+    margin-left: 10px;
+    white-space: nowrap;
+  }
+
   .nickname-box {
     display: flex;
     flex-direction: column;
@@ -417,86 +497,6 @@
     80% { transform: translateX(6px); }
   }
 
-  /* Ranking Top 5 */
-  .leaderboard-card {
-    width: 100%;
-    background: rgba(21, 27, 43, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 18px;
-    padding: 14px 16px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .leaderboard-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .leaderboard-title {
-    margin: 0;
-    font-size: 13px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: var(--neon-amber);
-  }
-
-  .leaderboard-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .leaderboard-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 11px;
-    border-radius: 12px;
-    background: rgba(30, 38, 61, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.04);
-    font-size: 13.5px;
-  }
-
-  .leaderboard-item.is-current-user {
-    border-color: rgba(0, 245, 212, 0.55);
-    background: rgba(0, 245, 212, 0.1);
-  }
-
-  .lb-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-
-  .lb-rank {
-    font-weight: 800;
-    color: var(--neon-amber);
-    min-width: 24px;
-  }
-
-  .lb-name {
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .lb-score {
-    font-weight: 800;
-    color: var(--neon-cyan);
-    margin-left: 10px;
-    white-space: nowrap;
-  }
-
   .btn {
     background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
     color: #090c14;
@@ -614,6 +614,14 @@
       </li>
     </ul>
 
+    <!-- Ranking na samym początku po zasadach -->
+    <div class="leaderboard-card" id="introLeaderboardBox" aria-label="Players leaderboard">
+      <div class="leaderboard-header">
+        <h2 class="leaderboard-title" id="introLeaderboardTitle">TOP 5 PLAYERS</h2>
+      </div>
+      <ul class="leaderboard-list" id="introLeaderboardList"></ul>
+    </div>
+
     <div class="nickname-box">
       <label class="nickname-label" for="nicknameInput" id="nicknameLabel">Your nickname</label>
       <input
@@ -671,14 +679,13 @@
     </div>
 
     <button class="btn btn-secondary btn-small" id="backToRulesBtn">RULES</button>
-  </section>
 
-  <!-- RANKING TOP 5 -->
-  <section class="leaderboard-card" aria-label="Top 5 Leaderboard">
-    <div class="leaderboard-header">
-      <h2 class="leaderboard-title" id="leaderboardTitle">TOP 5 SCORES</h2>
+    <div class="leaderboard-card" id="playLeaderboardBox" aria-label="Players leaderboard">
+      <div class="leaderboard-header">
+        <h2 class="leaderboard-title" id="playLeaderboardTitle">TOP 5 PLAYERS</h2>
+      </div>
+      <ul class="leaderboard-list" id="playLeaderboardList"></ul>
     </div>
-    <ul class="leaderboard-list" id="leaderboardList"></ul>
   </section>
 </div>
 
@@ -698,7 +705,7 @@
       nicknamePlaceholder: 'Enter your nickname...',
       guestName: 'Guest',
       playerBadge: (nick) => `Player: ${nick}`,
-      leaderboardTitle: 'TOP 5 SCORES',
+      leaderboardTitle: 'TOP 5 PLAYERS',
       emptySlot: 'No score yet',
       ptsUnit: 'pts',
       startBtn: 'START GAME',
@@ -740,7 +747,7 @@
       nicknamePlaceholder: 'Wpisz swój nickname...',
       guestName: 'Gracz',
       playerBadge: (nick) => `Gracz: ${nick}`,
-      leaderboardTitle: 'TOP 5 WYNIKÓW',
+      leaderboardTitle: 'TOP 5 GRACZY',
       emptySlot: 'Brak wyniku',
       ptsUnit: 'pkt',
       startBtn: 'ZACZNIJ GRĘ',
@@ -782,7 +789,7 @@
       nicknamePlaceholder: 'Введи свій нікнейм...',
       guestName: 'Гравець',
       playerBadge: (nick) => `Гравець: ${nick}`,
-      leaderboardTitle: 'ТОП-5 РЕЗУЛЬТАТІВ',
+      leaderboardTitle: 'ТОП-5 ГРАВЦІВ',
       emptySlot: 'Поки немає',
       ptsUnit: 'балів',
       startBtn: 'ПОЧАТИ ГРУ',
@@ -827,7 +834,8 @@
   const backToRulesBtn = document.getElementById('backToRulesBtn');
   const gameControls = document.getElementById('gameControls');
   const challengeBanner = document.getElementById('challengeBanner');
-  const leaderboardListEl = document.getElementById('leaderboardList');
+  const introLeaderboardListEl = document.getElementById('introLeaderboardList');
+  const playLeaderboardListEl = document.getElementById('playLeaderboardList');
   const toastEl = document.getElementById('toast');
 
   const boardEl = document.getElementById('board');
@@ -907,10 +915,10 @@
     renderLeaderboard();
   }
 
-  function renderLeaderboard() {
+  function fillLeaderboardList(listEl) {
     const t = translations[currentLang];
     const activeNick = getPlayerNickname().toLowerCase();
-    leaderboardListEl.innerHTML = '';
+    listEl.innerHTML = '';
 
     for (let i = 0; i < 5; i++) {
       const entry = leaderboard[i];
@@ -938,8 +946,13 @@
         `;
       }
 
-      leaderboardListEl.appendChild(li);
+      listEl.appendChild(li);
     }
+  }
+
+  function renderLeaderboard() {
+    fillLeaderboardList(introLeaderboardListEl);
+    fillLeaderboardList(playLeaderboardListEl);
   }
 
   function getPlayerNickname() {
@@ -1064,7 +1077,8 @@
     document.getElementById('rule3').innerHTML = t.rule3;
     document.getElementById('nicknameLabel').textContent = t.nicknameLabel;
     nicknameInput.placeholder = t.nicknamePlaceholder;
-    document.getElementById('leaderboardTitle').textContent = t.leaderboardTitle;
+    document.getElementById('introLeaderboardTitle').textContent = t.leaderboardTitle;
+    document.getElementById('playLeaderboardTitle').textContent = t.leaderboardTitle;
     playerBadge.textContent = t.playerBadge(getPlayerNickname());
     startFromIntroBtn.textContent = t.startBtn;
     inviteIntroBtn.textContent = t.inviteBtn;
